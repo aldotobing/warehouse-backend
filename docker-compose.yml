@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  warehouse-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aldotobing/arsivo:warehouse
+    container_name: warehouse-app
+    ports:
+      - "8080:8080"
+    environment:
+      - APP_PORT=8080
+      - SPRING_DATA_MONGODB_URI=
+      - MONGO_PASS=
+      - SPRING_PROFILES_ACTIVE=prod
+    restart: unless-stopped
+    networks:
+      - warehouse-network
+
+networks:
+  warehouse-network:
+    driver: bridge
